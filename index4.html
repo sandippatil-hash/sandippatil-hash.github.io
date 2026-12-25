@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Typing & Translator</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #edf3fa;
+margin: 0;
+padding: 15px;
+}
+.container {
+max-width: 600px;
+margin: auto;
+background: white;
+padding: 18px;
+border-radius: 15px;
+box-shadow: 0 2px 10px #ccc;
+}
+h2 {
+text-align: center;
+color: #1557a0;
+}
+label {
+display: block;
+font-weight: bold;
+margin-top: 15px;
+}
+select, textarea {
+width: 100%;
+box-sizing: border-box;
+padding: 12px;
+margin-top: 7px;
+border: 1px solid #bbb;
+border-radius: 8px;
+font-size: 16px;
+}
+textarea {
+min-height: 120px;
+resize: vertical;
+}
+button {
+border: none;
+border-radius: 8px;
+padding: 12px;
+margin: 5px 2px;
+color: white;
+font-size: 15px;
+background: #1769d2;
+}
+button:disabled {
+background: #999;
+}
+.green { background: #168447; }
+.red { background: #d33333; }
+.orange { background: #e58a16; }
+.gray { background: #555; }
+.buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 5px;
+margin-top: 10px;
+}
+.buttons button {
+flex: 1;
+}
+.status {
+background: #eef5ff;
+padding: 12px;
+margin-top: 15px;
+border-radius: 8px;
+color: #174d87;
+min-height: 22px;
+}
+.translated {
+background: #f5f5f5;
+padding: 12px;
+border-radius: 8px;
+min-height: 100px;
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+.note {
+font-size: 13px;
+color: #666;
+text-align: center;
+margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>🎤 Voice Typing & Translator</h2>
+
+<label>1. बोलण्याची भाषा निवडा</label>
+<select id="sourceLang">
+<option value="mr-IN">मराठी</option>
+<option value="hi-IN">हिंदी</option>
+<option value="en-IN">English</option>
+</select>
+
+<div class="buttons">
+<button class="green" id="startBtn" onclick="startVoice()">🎤 Start</button>
+<button class="red" id="stopBtn" onclick="stopVoice()" disabled>⏹ Stop</button>
+</div>
+
+<div id="status" class="status">
+App सुरू आहे. भाषा निवडा आणि Start दाबा.
+</div>
+
+<label>2. तुमचा मूळ मजकूर</label>
+<textarea id="sourceText" placeholder="येथे बोला किंवा मजकूर टाका..."></textarea>
+
+<div class="buttons">
+<button onclick="copyText('sourceText')">Copy</button>
+<button class="orange" onclick="pasteText()">Paste</button>
+<button class="gray" onclick="clearSource()">Clear</button>
+</div>
+
+<label>3. भाषांतराची भाषा निवडा</label>
+<div class="buttons">
+<button onclick="translateText('en')">English</button>
+<button onclick="translateText('hi')">हिंदी</button>
+<button onclick="translateText('mr')">मराठी</button>
+</div>
+
+<label>4. भाषांतर</label>
+<div id="translatedText" class="translated">भाषांतर येथे दिसेल...</div>
+
+<div class="buttons">
+<button onclick="copyText('translatedText')">Copy Translation</button>
+<button class="green" onclick="speakTranslation()">🔊 ऐका</button>
+<button class="gray" onclick="clearTranslation()">Clear</button>
+</div>
+
+<p class="note">
+Voice Typing आणि Translation साठी Internet आवश्यक आहे.
+Chrome मध्ये HTTPS वेबसाइटवर App वापरा.
+</p>
+
+</div>
+
+<script>
+let recognition = null;
+let isListening = false;
+let isStarting = false;
+let finalTranscript = "";
+let lastTargetLanguage = "mr-IN";
+
+const sourceText = document.getElementById("sourceText");
+const sourceLang = document.getElementById("sourceLang");
+const translatedText = document.getElementById("translatedText");
+const startBtn = document.getElementById("startBtn");
+const stopBtn = document.getElementById("stopBtn");
+const statusBox = document.getElementById("status");
+
+function setStatus(message) {
+statusBox.textContent = message;
+}
+
+sourceLang.addEventListener("change", () => {
+if (isListening) stopVoice();
+finalTranscript = sourceText.value;
+setStatus("निवडलेली भाषा: " +
+sourceLang.options[sourceLang.selectedIndex].text);
+});
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+recognition = new SpeechRecognition();
+recognition.continuous = true;
+recognition.interimResults = true;
+recognition.maxAlternatives = 1;
+
+recognition.onstart = () => {
+isListening = true;
+isStarting = false;
+startBtn.disabled = true;
+stopBtn.disabled = false;
+setStatus("🎤 आता बोला...");
+};
+
+recognition.onresult = event => {
+let interim = "";
+
+for (let i = event.resultIndex; i < event.results.length; i++) {
+const words = event.results[i][0].transcript;
+if (event.results[i].isFinal) {
+finalTranscript += words + " ";
+} else {
+interim += words;
+}
+}
+
+sourceText.value = finalTranscript + interim;
+};
+
+recognition.onerror = event => {
+const messages = {
+"not-allowed": "Microphone Permission नाकारली आहे.",
+"service-not-allowed": "Voice Recognition सेवा उपलब्ध नाही.",
+"no-speech": "आवाज ऐकू आला नाही. पुन्हा प्रयत्न करा.",
+"network": "Internet किंवा Voice Service मध्ये अडचण.",
+"audio-capture": "Microphone सापडला नाही."
+};
+
+setStatus(messages[event.error] || "Voice Error: " + event.error);
+};
+
+recognition.onend = () => {
+isListening = false;
+isStarting = false;
+finalTranscript = sourceText.value;
+startBtn.disabled = false;
+stopBtn.disabled = true;
+setStatus("बोलणे थांबले. पुन्हा सुरू करू शकता.");
+};
+
+} else {
+setStatus("Speech Recognition उपलब्ध नाही. Android Chrome वापरा.");
+}
+
+async function startVoice() {
+if (!recognition) {
+alert("Android Chrome मध्ये App उघडा.");
+return;
+}
+
+if (isListening || isStarting) return;
+
+if (!window.isSecureContext ||
+!navigator.mediaDevices?.getUserMedia) {
+alert("Microphone साठी HTTPS वेबसाइट Chrome मध्ये उघडा.");
+return;
+}
+
+isStarting = true;
+startBtn.disabled = true;
+setStatus("Microphone Permission मागितली जात आहे...");
+
+try {
+const stream = await navigator.mediaDevices.getUserMedia({
+audio: true
+});
+
+stream.getTracks().forEach(track => track.stop());
+
+recognition.lang = sourceLang.value;
+finalTranscript = sourceText.value;
+recognition.start();
+
+} catch (error) {
+isStarting = false;
+startBtn.disabled = false;
+setStatus("Microphone सुरू झाला नाही: " + error.message);
+}
+}
+
+function stopVoice() {
+if (recognition && isListening) {
+setStatus("बोलणे थांबवत आहे...");
+recognition.stop();
+}
+}
+
+async function copyText(id) {
+const element = document.getElementById(id);
+const value = element.value !== undefined
+? element.value
+: element.innerText;
+
+if (!value.trim() || value === "भाषांतर येथे दिसेल...") {
+alert("कॉपी करण्यासाठी मजकूर नाही.");
+return;
+}
+
+try {
+await navigator.clipboard.writeText(value);
+alert("मजकूर Copy झाला.");
+} catch (error) {
+alert("मजकूर Select करून Copy करा.");
+}
+}
+
+async function pasteText() {
+try {
+const value = await navigator.clipboard.readText();
+sourceText.value += value;
+finalTranscript = sourceText.value;
+setStatus("मजकूर Paste झाला.");
+} catch (error) {
+alert("Text Box वर दाबून ठेवा आणि Paste निवडा.");
+}
+}
+
+function clearSource() {
+if (isListening) stopVoice();
+sourceText.value = "";
+finalTranscript = "";
+setStatus("मूळ मजकूर साफ केला.");
+}
+
+function clearTranslation() {
+translatedText.textContent = "भाषांतर येथे दिसेल...";
+}
+
+function splitText(text, maxBytes = 430) {
+const words = text.match(/\S+|\s+/g) || [];
+const chunks = [];
+let current = "";
+
+for (const word of words) {
+const size = new TextEncoder().encode(current + word).length;
+
+if (size > maxBytes && current.trim()) {
+chunks.push(current.trim());
+current = "";
+}
+current += word;
+}
+
+if (current.trim()) chunks.push(current.trim());
+return chunks;
+}
+
+async function translateText(target) {
+const text = sourceText.value.trim();
+
+if (!text) {
+alert("प्रथम मजकूर टाका किंवा बोला.");
+return;
+}
+
+const source = sourceLang.value.split("-")[0];
+
+lastTargetLanguage = {
+en: "en-IN",
+hi: "hi-IN",
+mr: "mr-IN"
+}[target];
+
+if (source === target) {
+translatedText.textContent = text;
+setStatus("मूळ आणि भाषांतराची भाषा समान आहे.");
+return;
+}
+
+const chunks = splitText(text);
+let output = "";
+
+translatedText.textContent = "";
+setStatus("भाषांतर सुरू आहे...");
+
+try {
+for (let i = 0; i < chunks.length; i++) {
+const params = new URLSearchParams({
+q: chunks[i],
+langpair: source + "|" + target
+});
+
+const response = await fetch(
+"https://api.mymemory.translated.net/get?" + params
+);
+
+if (!response.ok) throw new Error("Server Error");
+
+const data = await response.json();
+
+if (data.responseStatus !== 200) {
+throw new Error(data.responseDetails || "Translation failed");
+}
+
+output += data.responseData.translatedText + " ";
+translatedText.textContent = output;
+
+if (i < chunks.length - 1) {
+await new Promise(resolve => setTimeout(resolve, 400));
+}
+}
+
+translatedText.textContent = output.trim();
+setStatus("भाषांतर पूर्ण झाले.");
+
+} catch (error) {
+setStatus("भाषांतरात अडचण: " + error.message);
+}
+}
+
+function speakTranslation() {
+const text = translatedText.textContent.trim();
+
+if (!text || text === "भाषांतर येथे दिसेल...") {
+alert("प्रथम भाषांतर करा.");
+return;
+}
+
+if (!window.speechSynthesis) {
+alert("Text to Speech उपलब्ध नाही.");
+return;
+}
+
+speechSynthesis.cancel();
+
+const speech = new SpeechSynthesisUtterance(text);
+speech.lang = lastTargetLanguage;
+speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
