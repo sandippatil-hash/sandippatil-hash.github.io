@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+
+<title>My Smart Apps Dashboard</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f4fa;
+  color: #17243a;
+}
+
+.header {
+  background: linear-gradient(135deg, #102b50, #1769aa);
+  color: white;
+  padding: 30px 18px;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.header p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #dbeafe;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px 15px;
+}
+
+.welcome {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #dce3ed;
+}
+
+.welcome h2 {
+  margin-top: 0;
+  color: #1557a0;
+}
+
+.welcome p {
+  line-height: 1.6;
+  color: #555;
+}
+
+.section-heading {
+  margin: 25px 0 15px;
+  color: #173d6b;
+  font-size: 20px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.app-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #17243a;
+  box-shadow: 0 2px 8px #dce3ed;
+  border: 1px solid #e4eaf2;
+  transition: 0.2s;
+}
+
+.app-card:active {
+  transform: scale(0.97);
+}
+
+.app-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.app-card h3 {
+  font-size: 16px;
+  margin: 7px 0;
+}
+
+.app-card p {
+  font-size: 12px;
+  color: #68768a;
+  line-height: 1.5;
+  min-height: 35px;
+}
+
+.open-label {
+  display: inline-block;
+  background: #1769d2;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.coming {
+  opacity: 0.75;
+}
+
+.coming .open-label {
+  background: #777;
+}
+
+.footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: #758195;
+  font-size: 12px;
+}
+
+@media (max-width: 420px) {
+  .apps {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .app-card {
+    padding: 15px 8px;
+  }
+
+  .app-card h3 {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <h1>🚀 MY SMART APPS</h1>
+  <p>सर्व Applications एकाच ठिकाणी</p>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>नमस्कार! स्वागत आहे 👋</h2>
+    <p>
+      तुमच्या दैनंदिन कामांसाठी तयार केलेल्या
+      विविध Smart Applications येथे उपलब्ध आहेत.
+      आवश्यक App निवडा आणि वापरण्यास सुरुवात करा.
+    </p>
+  </section>
+
+  <h2 class="section-heading">📱 My Applications</h2>
+
+  <section class="apps">
+
+    <!-- VOICE TYPING APP -->
+    <a class="app-card" href="/voice/">
+      <div class="app-icon">🎤</div>
+      <h3>Voice Typing & Translator</h3>
+      <p>मराठी, हिंदी, इंग्रजी Voice Typing आणि Translation</p>
+      <span class="open-label">Open App →</span>
+    </a>
+
+    <!-- PENSION CALCULATOR -->
+    <div class="app-card coming">
+      <div class="app-icon">🧮</div>
+      <h3>Pension Calculator</h3>
+      <p>NPS, RNPS, UPS आणि Gratuity Calculation</p>
+      <span class="open-label">लवकरच उपलब्ध</span>
+    </div>
+
+    <!-- EXPENSE DIARY -->
+    <div class="app-card coming">
+      <div class="app-icon">💰</div>
+      <h3>My Expense Diary</h3>
+      <p>दैनंदिन खर्च आणि आर्थिक नियोजन</p>
+      <span class="open-label">लवकरच उपलब्ध</span>
+    </div>
+
+    <!-- LIBRARY APP -->
+    <div class="app-card coming">
+      <div class="app-icon">📚</div>
+      <h3>KJSSC Library App</h3>
+      <p>Library Services आणि Digital Resources</p>
+      <span class="open-label">लवकरच उपलब्ध</span>
+    </div>
+
+    <!-- SOCIETY APP -->
+    <div class="app-card coming">
+      <div class="app-icon">🏢</div>
+      <h3>Society Management</h3>
+      <p>Maintenance, Receipts आणि Reports</p>
+      <span class="open-label">लवकरच उपलब्ध</span>
+    </div>
+
+    <!-- FUTURE APP -->
+    <div class="app-card coming">
+      <div class="app-icon">➕</div>
+      <h3>New Application</h3>
+      <p>भविष्यातील नवीन Applications</p>
+      <span class="open-label">लवकरच उपलब्ध</span>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>My Smart Apps Dashboard</p>
+  <p>Powered by GitHub Pages</p>
+</footer>
+
+</body>
+</html>
