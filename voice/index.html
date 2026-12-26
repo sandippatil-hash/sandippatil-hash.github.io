@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -10,21 +11,26 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,"Noto Sans Devanagari",sans-serif;
   background:#f1f5f9;
   color:#172033;
 }
+
 header{
   background:#1557a0;
   color:white;
   text-align:center;
   padding:18px 10px;
 }
+
 header h2{margin:0 0 6px;font-size:22px}
 header p{margin:0;font-size:13px}
+
 .container{max-width:950px;margin:auto;padding:12px}
+
 .card{
   background:white;
   border-radius:12px;
@@ -32,11 +38,17 @@ header p{margin:0;font-size:13px}
   margin:12px 0;
   box-shadow:0 2px 9px #00000012;
 }
+
 h3{margin:0 0 12px;color:#1557a0}
-label{display:block;font-weight:bold;margin:10px 0 5px}
-select,input,textarea,button{
-  font:inherit;
+
+label{
+  display:block;
+  font-weight:bold;
+  margin:10px 0 5px;
 }
+
+select,input,textarea,button{font:inherit}
+
 select,input[type="text"],textarea{
   width:100%;
   padding:11px;
@@ -44,12 +56,14 @@ select,input[type="text"],textarea{
   border-radius:8px;
   background:white;
 }
+
 textarea{
   min-height:150px;
   resize:vertical;
   line-height:1.8;
   font-size:15px;
 }
+
 button{
   border:0;
   border-radius:8px;
@@ -59,15 +73,19 @@ button{
   color:white;
   cursor:pointer;
 }
+
 button:disabled{opacity:.55;cursor:not-allowed}
 button.green{background:#16834a}
 button.orange{background:#d97706}
 button.red{background:#c62828}
 button.gray{background:#475569}
 button.purple{background:#7045a5}
+
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
+
 .small{font-size:12px;color:#64748b}
+
 .status{
   background:#eff6ff;
   padding:10px;
@@ -76,25 +94,30 @@ button.purple{background:#7045a5}
   white-space:pre-wrap;
   font-size:13px;
 }
+
 .image-list{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
   gap:10px;
   margin-top:12px;
 }
+
 .image-box{
   border:1px solid #ddd;
   padding:7px;
   border-radius:8px;
   text-align:center;
 }
+
 .image-box img{
   width:100%;
   height:130px;
   object-fit:contain;
   background:#f1f5f9;
 }
+
 .image-box button{font-size:12px;padding:7px}
+
 .progress{
   height:9px;
   background:#e2e8f0;
@@ -102,13 +125,22 @@ button.purple{background:#7045a5}
   overflow:hidden;
   margin-top:10px;
 }
+
 .progress div{
   height:100%;
   width:0;
   background:#16834a;
 }
+
 hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
-footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#64748b;
+  font-size:12px;
+}
+
 @media(max-width:500px){
   .container{padding:8px}
   .card{padding:12px}
@@ -138,7 +170,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 </select>
 
 <div class="row">
-  <button class="green" id="startVoice" onclick="startVoice()">🎤 Start Voice</button>
+  <button class="green" onclick="startVoice()">🎤 Start Voice</button>
   <button class="red" onclick="stopVoice()">⏹ Stop</button>
   <button class="gray" onclick="clearVoice()">Clear</button>
 </div>
@@ -171,7 +203,7 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
 <input type="file" id="imageInput" accept="image/*" multiple>
 
 <p class="small">
-एकापेक्षा अधिक फोटो निवडू शकता. OCR प्रक्रिया करण्यासाठी इंटरनेट आवश्यक आहे.
+एकापेक्षा अधिक फोटो निवडू शकता. OCR प्रक्रियेसाठी इंटरनेट आवश्यक आहे.
 </p>
 
 <div class="image-list" id="imagePreview"></div>
@@ -261,12 +293,12 @@ Free OCR using Tesseract.js
 
 
 <script>
-/* -------------------------------
-   COMMON FUNCTIONS
--------------------------------- */
+
+/* COMMON FUNCTIONS */
 
 function copyText(id){
   const text=document.getElementById(id).value;
+
   if(!text.trim()){
     alert("मजकूर उपलब्ध नाही.");
     return;
@@ -286,17 +318,20 @@ function fallbackCopy(text){
   area.value=text;
   document.body.appendChild(area);
   area.select();
+
   try{
     document.execCommand("copy");
     alert("मजकूर Copy झाला.");
   }catch(e){
     alert("Copy करता आले नाही.");
   }
+
   area.remove();
 }
 
 function downloadText(id,filename){
   const text=document.getElementById(id).value;
+
   if(!text.trim()){
     alert("मजकूर उपलब्ध नाही.");
     return;
@@ -305,6 +340,7 @@ function downloadText(id,filename){
   const blob=new Blob(["\uFEFF"+text],{
     type:"text/plain;charset=utf-8"
   });
+
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url;
@@ -332,9 +368,7 @@ function loadVoiceText(){
 }
 
 
-/* -------------------------------
-   VOICE TYPING
--------------------------------- */
+/* VOICE TYPING */
 
 let recognition=null;
 let voiceRunning=false;
@@ -348,7 +382,7 @@ function startVoice(){
     return;
   }
 
-  if(voiceRunning) return;
+  if(voiceRunning)return;
 
   recognition=new SpeechRecognition();
   recognition.lang=document.getElementById("voiceLanguage").value;
@@ -412,9 +446,7 @@ function clearVoice(){
 }
 
 
-/* -------------------------------
-   IMAGE PREVIEW
--------------------------------- */
+/* IMAGE PREVIEW */
 
 let selectedImages=[];
 
@@ -441,6 +473,7 @@ function showImages(){
     const remove=document.createElement("button");
     remove.className="red";
     remove.textContent="Remove";
+
     remove.onclick=()=>{
       selectedImages.splice(index,1);
       updateImageInput();
@@ -471,13 +504,10 @@ function clearImages(){
 }
 
 
-/* -------------------------------
-   IMAGE ENHANCEMENT
--------------------------------- */
+/* IMAGE ENHANCEMENT */
 
 async function prepareImage(file){
   const image=new Image();
-
   const objectUrl=URL.createObjectURL(file);
 
   await new Promise((resolve,reject)=>{
@@ -521,14 +551,12 @@ async function prepareImage(file){
 }
 
 
-/* -------------------------------
-   OCR PROCESSING
--------------------------------- */
+/* OCR PROCESSING */
 
 let ocrBusy=false;
 
 async function startOCR(){
-  if(ocrBusy) return;
+  if(ocrBusy)return;
 
   if(selectedImages.length===0){
     alert("कृपया फोटो निवडा.");
@@ -570,12 +598,11 @@ async function startOCR(){
         "फोटो "+(i+1)+" / "+selectedImages.length+" प्रक्रिया सुरू...";
 
       const canvas=await prepareImage(selectedImages[i]);
-
       const result=await worker.recognize(canvas);
       const text=(result.data.text || "").trim();
 
       if(text){
-        if(completeText) completeText+="\n\n";
+        if(completeText)completeText+="\n\n";
         completeText+=text;
       }
 
@@ -602,29 +629,19 @@ async function startOCR(){
 }
 
 
-/* -------------------------------
-   TRANSLATION
--------------------------------- */
-
-/*
-  महत्त्वाचे:
-  - मूळ मजकूरातील रिकाम्या ओळी जतन होतात.
-  - प्रत्येक परिच्छेद स्वतंत्रपणे भाषांतरित होतो.
-  - मोठे परिच्छेद लहान भागांत विभागले जातात.
-  - भाषांतरित भाग जोडताना योग्य जागा ठेवली जाते.
-*/
+/* TRANSLATION */
 
 function splitLongParagraph(paragraph,maxLength=350){
   const sentences=paragraph.match(/[^.!?।\n]+[.!?।]?/g);
 
-  if(!sentences) return [paragraph];
+  if(!sentences)return [paragraph];
 
   const chunks=[];
   let current="";
 
   for(const sentence of sentences){
     const part=sentence.trim();
-    if(!part) continue;
+    if(!part)continue;
 
     if((current+" "+part).trim().length>maxLength && current){
       chunks.push(current.trim());
@@ -634,9 +651,9 @@ function splitLongParagraph(paragraph,maxLength=350){
     }
   }
 
-  if(current) chunks.push(current.trim());
+  if(current)chunks.push(current.trim());
 
-  return chunks.length ? chunks : [paragraph];
+  return chunks.length?chunks:[paragraph];
 }
 
 async function translateChunk(text,source,target){
@@ -649,7 +666,8 @@ async function translateChunk(text,source,target){
   });
 
   const url=
-    "https://translate.googleapis.com/translate_a/single?"+params.toString();
+    "https://translate.googleapis.com/translate_a/single?"+
+    params.toString();
 
   const response=await fetch(url);
 
@@ -663,9 +681,7 @@ async function translateChunk(text,source,target){
     throw new Error("भाषांतराचा प्रतिसाद मिळाला नाही.");
   }
 
-  return data[0]
-    .map(item=>item[0] || "")
-    .join("");
+  return data[0].map(item=>item[0]||"").join("");
 }
 
 async function translateParagraph(paragraph,source,target){
@@ -705,18 +721,12 @@ async function translateText(){
   status.textContent="भाषांतर सुरू आहे...";
 
   try{
-    /*
-      मजकूर रिकाम्या ओळींच्या आधारे विभागला जातो.
-      त्यामुळे परिच्छेदांमधील अंतर जतन होते.
-    */
     const blocks=sourceText.split(/(\n[ \t]*\n+)/);
-
     let finalResult="";
 
     for(let i=0;i<blocks.length;i++){
       const block=blocks[i];
 
-      // परिच्छेदांमधील रिकाम्या ओळी जसाच्या तशा ठेवा.
       if(/^\n[ \t]*\n+$/.test(block)){
         finalResult+=block;
         output.value=finalResult;
@@ -729,10 +739,6 @@ async function translateText(){
         continue;
       }
 
-      /*
-        परिच्छेदातील एकेरी newline जतन करण्यासाठी
-        प्रत्येक ओळ स्वतंत्रपणे भाषांतरित केली जाते.
-      */
       const lines=block.split("\n");
       const translatedLines=[];
 
@@ -766,9 +772,7 @@ async function translateText(){
 }
 
 
-/* -------------------------------
-   TRANSLATED TEXT PDF
--------------------------------- */
+/* PDF DOWNLOAD - CORRECTED LEFT ALIGNMENT */
 
 function downloadTranslationPDF(){
   const translatedText=
@@ -782,11 +786,6 @@ function downloadTranslationPDF(){
     alert("PDF तयार करण्यासाठी भाषांतरित मजकूर उपलब्ध नाही.");
     return;
   }
-
-  /*
-    PDF मध्ये केवळ translatedText वापरला आहे.
-    sourceText किंवा OCR text समाविष्ट केलेला नाही.
-  */
 
   const printWindow=window.open("","_blank");
 
@@ -812,35 +811,59 @@ function downloadTranslationPDF(){
 <style>
 @page{
   size:A4;
-  margin:22mm 20mm;
+  margin:20mm;
+}
+
+*{
+  box-sizing:border-box;
 }
 
 body{
   font-family:Arial,"Noto Sans Devanagari",sans-serif;
   color:#111;
+  margin:0;
   padding:0;
-  line-height:1.9;
   font-size:14px;
+  line-height:1.7;
 }
 
 h2{
   text-align:center;
   font-size:20px;
-  margin:0 0 30px;
+  margin:0 0 25px;
   font-weight:bold;
 }
 
 .content{
+  width:100%;
   white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  word-wrap:break-word;
-  line-height:1.9;
+  overflow-wrap:break-word;
+  word-break:normal;
+
+  text-align:left !important;
+  text-justify:none;
+
+  word-spacing:normal;
+  letter-spacing:normal;
+
+  line-height:1.7;
   font-size:14px;
-  text-align:justify;
+  font-weight:normal;
 }
 
 @media print{
-  body{padding:0;}
+  body{
+    margin:0;
+    padding:0;
+  }
+
+  .content{
+    text-align:left !important;
+    text-justify:none !important;
+    word-spacing:normal !important;
+    letter-spacing:normal !important;
+    white-space:pre-wrap !important;
+  }
 }
 </style>
 </head>
@@ -865,6 +888,9 @@ window.onload=function(){
 
   printWindow.document.close();
 }
+
+
+/* HTML SECURITY */
 
 function escapeHTML(text){
   return String(text)
