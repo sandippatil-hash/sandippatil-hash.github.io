@@ -1,4 +1,3 @@
-Writing
 <!DOCTYPE html>
 <html lang="mr">
 <head>
@@ -12,677 +11,870 @@ Writing
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#f1f5f9;color:#243247;
- font-family:Arial,"Noto Sans Devanagari",sans-serif
+  margin:0;
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  background:#f1f5f9;
+  color:#172033;
 }
 header{
- background:#1557a0;color:white;text-align:center;
- padding:19px 10px
+  background:#1557a0;
+  color:white;
+  text-align:center;
+  padding:18px 10px;
 }
-header h2{margin:0 0 6px;font-size:21px}
+header h2{margin:0 0 6px;font-size:22px}
 header p{margin:0;font-size:13px}
-.container{max-width:850px;margin:auto;padding:12px}
+.container{max-width:950px;margin:auto;padding:12px}
 .card{
- background:white;padding:15px;border-radius:13px;
- margin:12px 0;box-shadow:0 2px 9px #00000012
+  background:white;
+  border-radius:12px;
+  padding:15px;
+  margin:12px 0;
+  box-shadow:0 2px 9px #00000012;
 }
-h3{color:#1557a0;margin:0 0 13px;font-size:18px}
-label{display:block;font-weight:bold;margin:11px 0 6px}
-input,select,textarea{
- width:100%;padding:11px;border:1px solid #cbd5e1;
- border-radius:8px;font-size:15px;background:white
+h3{margin:0 0 12px;color:#1557a0}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+select,input,textarea,button{
+  font:inherit;
 }
-textarea{min-height:145px;resize:vertical;line-height:1.7}
+select,input[type="text"],textarea{
+  width:100%;
+  padding:11px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  background:white;
+}
+textarea{
+  min-height:150px;
+  resize:vertical;
+  line-height:1.8;
+  font-size:15px;
+}
 button{
- border:0;border-radius:8px;padding:11px 14px;
- margin:5px 3px 5px 0;background:#1557a0;
- color:white;font-weight:bold;font-size:14px
+  border:0;
+  border-radius:8px;
+  padding:11px 14px;
+  margin:5px 3px 5px 0;
+  background:#1557a0;
+  color:white;
+  cursor:pointer;
 }
+button:disabled{opacity:.55;cursor:not-allowed}
 button.green{background:#16834a}
 button.orange{background:#d97706}
-button.red{background:#c0392b}
-button.gray{background:#52657d}
-button:disabled{opacity:.5}
-.row{display:flex;gap:7px;flex-wrap:wrap}
-.row button{flex:1}
-.small{font-size:12px;color:#64748b;line-height:1.6}
+button.red{background:#c62828}
+button.gray{background:#475569}
+button.purple{background:#7045a5}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.small{font-size:12px;color:#64748b}
 .status{
- background:#eef5ff;padding:10px;border-radius:8px;
- margin:10px 0;font-size:13px;white-space:pre-wrap
+  background:#eff6ff;
+  padding:10px;
+  border-radius:8px;
+  margin-top:10px;
+  white-space:pre-wrap;
+  font-size:13px;
 }
-.preview{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
- gap:10px;margin-top:10px
+.image-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;
+  margin-top:12px;
 }
-.preview img{
- width:100%;height:145px;object-fit:contain;
- background:#edf1f5;border:1px solid #ddd;border-radius:8px
+.image-box{
+  border:1px solid #ddd;
+  padding:7px;
+  border-radius:8px;
+  text-align:center;
 }
-.preview button{width:100%;margin:4px 0}
-footer{text-align:center;color:#64748b;padding:18px;font-size:12px}
-hr{border:0;border-top:1px solid #e5eaf1;margin:16px 0}
+.image-box img{
+  width:100%;
+  height:130px;
+  object-fit:contain;
+  background:#f1f5f9;
+}
+.image-box button{font-size:12px;padding:7px}
+.progress{
+  height:9px;
+  background:#e2e8f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress div{
+  height:100%;
+  width:0;
+  background:#16834a;
+}
+hr{border:0;border-top:1px solid #e2e8f0;margin:16px 0}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+@media(max-width:500px){
+  .container{padding:8px}
+  .card{padding:12px}
+  button{font-size:13px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<h2>Smart Voice Typing & Translator</h2>
-<p>Advanced OCR • Voice Typing • Translation</p>
+  <h2>🎙️ Smart Voice Typing & Translator</h2>
+  <p>Voice Typing | OCR | Translation | PDF</p>
 </header>
 
 <div class="container">
 
-<!-- OCR SECTION -->
+<!-- VOICE TYPING -->
 <div class="card">
-<h3>📷 Advanced OCR – फोटोमधून मजकूर</h3>
+<h3>🎙️ 1. Voice Typing</h3>
 
-<label>फोटो / कागदपत्र निवडा</label>
-<input type="file" id="imageFiles" accept="image/*" multiple>
+<label>बोलण्याची भाषा निवडा</label>
+<select id="voiceLanguage">
+  <option value="mr-IN">मराठी</option>
+  <option value="hi-IN">हिंदी</option>
+  <option value="en-IN">English</option>
+</select>
 
 <div class="row">
-<button class="green" onclick="document.getElementById('cameraFile').click()">📸 Camera</button>
-<button class="gray" onclick="clearImages()">फोटो काढून टाका</button>
+  <button class="green" id="startVoice" onclick="startVoice()">🎤 Start Voice</button>
+  <button class="red" onclick="stopVoice()">⏹ Stop</button>
+  <button class="gray" onclick="clearVoice()">Clear</button>
 </div>
 
-<input type="file" id="cameraFile" accept="image/*" capture="environment" hidden>
+<label>Voice Typing Text</label>
+<textarea id="voiceText" placeholder="तुम्ही बोललेला मजकूर येथे दिसेल..."></textarea>
 
-<div id="preview" class="preview"></div>
+<div class="row">
+  <button onclick="copyText('voiceText')">Copy</button>
+  <button onclick="downloadText('voiceText','Voice-Text.txt')">Download TXT</button>
+</div>
+
+<div class="status" id="voiceStatus">Voice Typing सुरू करण्यासाठी Start Voice दाबा.</div>
+</div>
+
+
+<!-- OCR -->
+<div class="card">
+<h3>📷 2. Image to Text (OCR)</h3>
 
 <label>OCR भाषा निवडा</label>
-<select id="ocrLang">
-<option value="mar">मराठी</option>
-<option value="hin">हिंदी</option>
-<option value="eng">English</option>
-<option value="mar+hin+eng">मराठी + हिंदी + इंग्रजी</option>
+<select id="ocrLanguage">
+  <option value="mar">मराठी</option>
+  <option value="hin">हिंदी</option>
+  <option value="eng">English</option>
+  <option value="mar+hin+eng">मराठी + हिंदी + English</option>
 </select>
 
-<label>फोटो फिरवणे</label>
-<select id="rotation">
-<option value="0">0° – बदल नाही</option>
-<option value="90">90°</option>
-<option value="180">180°</option>
-<option value="270">270°</option>
-</select>
-
-<label>फोटो सुधारणा</label>
-<select id="enhance">
-<option value="strong">High – Grayscale + Contrast</option>
-<option value="normal">Normal – Grayscale</option>
-<option value="none">Original Photo</option>
-</select>
-
-<label>फोटोचा आकार</label>
-<select id="resolution">
-<option value="2500">High Quality</option>
-<option value="1800">Normal Quality</option>
-<option value="1200">Low Quality</option>
-</select>
-
-<div class="row">
-<button class="green" id="ocrButton" onclick="startOCR()">🔍 OCR सुरू करा</button>
-<button class="red" onclick="stopOCR()">Stop</button>
-</div>
-
-<div id="ocrStatus" class="status">
-फोटो निवडल्यानंतर OCR सुरू करा.
-</div>
-
-<label>OCR मधून मिळालेला मजकूर</label>
-<textarea id="ocrText" placeholder="OCR मजकूर येथे दिसेल. आवश्यक असल्यास संपादन करा."></textarea>
-
-<div class="row">
-<button onclick="copyText('ocrText')">Copy</button>
-<button class="green" onclick="downloadTXT()">Download TXT</button>
-<button class="red" onclick="clearOCR()">Clear Text</button>
-</div>
+<label>फोटो निवडा किंवा कॅमेरा वापरा</label>
+<input type="file" id="imageInput" accept="image/*" multiple>
 
 <p class="small">
-टीप: हस्तलिखित मजकूर, जोडाक्षरे आणि तक्ते यांचे OCR अचूक येईलच असे नाही. OCR नंतर मजकूर तपासून दुरुस्त करा.
+एकापेक्षा अधिक फोटो निवडू शकता. OCR प्रक्रिया करण्यासाठी इंटरनेट आवश्यक आहे.
 </p>
-</div>
 
-<!-- VOICE SECTION -->
-<div class="card">
-<h3>🎙️ Voice Typing</h3>
-
-<label>भाषा निवडा</label>
-<select id="voiceLang">
-<option value="mr-IN">मराठी</option>
-<option value="hi-IN">हिंदी</option>
-<option value="en-IN">English</option>
-</select>
+<div class="image-list" id="imagePreview"></div>
 
 <div class="row">
-<button class="green" onclick="startVoice()">🎙️ बोलणे सुरू करा</button>
-<button class="red" onclick="stopVoice()">Stop</button>
+  <button class="green" onclick="startOCR()" id="ocrButton">🔍 Convert Image to Text</button>
+  <button class="gray" onclick="clearImages()">Clear Images</button>
 </div>
 
-<textarea id="voiceText" placeholder="तुम्ही बोललेला मजकूर येथे दिसेल."></textarea>
+<div class="progress"><div id="progressBar"></div></div>
+<div class="status" id="ocrStatus">फोटो निवडल्यानंतर OCR सुरू करा.</div>
+
+<label>OCR मधून मिळालेला मजकूर (संपादन करता येईल)</label>
+<textarea id="ocrText" placeholder="फोटोमधील मजकूर येथे दिसेल..."></textarea>
 
 <div class="row">
-<button onclick="copyText('voiceText')">Copy</button>
-<button class="gray" onclick="speakVoice()">🔊 ऐका</button>
-<button class="red" onclick="clearVoice()">Clear</button>
+  <button onclick="copyText('ocrText')">Copy Text</button>
+  <button onclick="downloadText('ocrText','OCR-Text.txt')">Download TXT</button>
+  <button class="red" onclick="document.getElementById('ocrText').value=''">Clear Text</button>
 </div>
 </div>
 
-<!-- TRANSLATION SECTION -->
+
+<!-- TRANSLATOR -->
 <div class="card">
-<h3>🌐 Text Translator</h3>
+<h3>🌐 3. Text Translator</h3>
 
-<label>मूळ भाषा</label>
-<select id="sourceLang">
-<option value="mr">मराठी</option>
-<option value="hi">हिंदी</option>
-<option value="en">English</option>
+<label>Source Language</label>
+<select id="sourceLanguage">
+  <option value="auto">Auto Detect</option>
+  <option value="mr">Marathi</option>
+  <option value="hi">Hindi</option>
+  <option value="en">English</option>
 </select>
 
-<label>भाषांतराची भाषा</label>
-<select id="targetLang">
-<option value="en">English</option>
-<option value="mr">मराठी</option>
-<option value="hi">हिंदी</option>
+<label>Translate To</label>
+<select id="targetLanguage">
+  <option value="mr">Marathi</option>
+  <option value="hi">Hindi</option>
+  <option value="en" selected>English</option>
 </select>
 
 <label>भाषांतरासाठी मजकूर</label>
-<textarea id="translateInput" placeholder="येथे मजकूर टाका किंवा OCR मधून आणा."></textarea>
+<textarea id="sourceText" placeholder="येथे मजकूर टाका किंवा OCR / Voice मधून मजकूर आणा..."></textarea>
 
 <div class="row">
-<button class="gray" onclick="useOCR()">OCR मजकूर वापरा</button>
-<button class="gray" onclick="useVoice()">Voice मजकूर वापरा</button>
-<button class="green" onclick="translateText()">Translate</button>
+  <button class="gray" onclick="loadOCRText()">Load OCR Text</button>
+  <button class="gray" onclick="loadVoiceText()">Load Voice Text</button>
+  <button class="gray" onclick="clearSource()">Clear</button>
 </div>
 
-<div id="translateStatus" class="status">
-भाषांतरासाठी मजकूर टाका.
-</div>
+<button class="green" id="translateButton" onclick="translateText()">🌐 Translate Now</button>
 
-<label>भाषांतर झालेला मजकूर</label>
-<textarea id="translatedText" placeholder="Translated text येथे दिसेल."></textarea>
+<label>Translated Text</label>
+<textarea id="translatedText" placeholder="भाषांतर येथे दिसेल..."></textarea>
 
 <div class="row">
-<button onclick="copyText('translatedText')">Copy Translation</button>
-<button class="gray" onclick="speakTranslation()">🔊 ऐका</button>
-<button class="red" onclick="clearTranslation()">Clear</button>
+  <button onclick="copyText('translatedText')">Copy Translation</button>
+  <button onclick="downloadText('translatedText','Translated-Text.txt')">Download TXT</button>
+  <button class="red" onclick="clearTranslation()">Clear Translation</button>
 </div>
 
-<hr>
+<div class="status" id="translateStatus">भाषांतर करण्यासाठी Translate Now दाबा.</div>
+</div>
 
-<h3>📄 Translation PDF</h3>
+
+<!-- PDF -->
+<div class="card">
+<h3>📄 4. Download Translation PDF</h3>
+
+<label>PDF Document Title</label>
+<input type="text" id="pdfTitle" value="Translated Document">
+
 <p class="small">
-PDF मध्ये फक्त भाषांतर झालेला मजकूर समाविष्ट होईल. मूळ मजकूर, OCR मजकूर किंवा भाषांतरासाठी दिलेला मजकूर PDF मध्ये येणार नाही.
+PDF मध्ये फक्त Translated Text समाविष्ट होईल. मूळ मजकूर PDF मध्ये येणार नाही.
 </p>
 
-<label>PDF चे शीर्षक</label>
-<input id="pdfTitle" value="Translated Document">
-
-<button class="orange" onclick="downloadTranslationPDF()">📄 फक्त भाषांतराचा PDF तयार करा</button>
+<button class="purple" onclick="downloadTranslationPDF()">📄 Print / Save as PDF</button>
 </div>
 
 </div>
 
 <footer>
 Smart Voice Typing & Translator<br>
-OCR साठी Tesseract.js वापरले आहे.
+Free OCR using Tesseract.js
 </footer>
 
+
 <script>
-let selectedFiles=[];
-let worker=null;
-let stopRequested=false;
-let recognition=null;
-let voiceFinal="";
-
-const $=id=>document.getElementById(id);
-
-function status(text){
- $("ocrStatus").textContent=text;
-}
-
-function addFiles(files){
- for(const file of files){
-  if(file.type && file.type.startsWith("image/")){
-   selectedFiles.push(file);
-  }
- }
- showPreview();
-}
-
-$("imageFiles").addEventListener("change",e=>{
- addFiles(e.target.files);
- e.target.value="";
-});
-
-$("cameraFile").addEventListener("change",e=>{
- addFiles(e.target.files);
- e.target.value="";
-});
-
-function showPreview(){
- $("preview").innerHTML="";
- selectedFiles.forEach((file,index)=>{
-  const box=document.createElement("div");
-  const img=document.createElement("img");
-  const name=document.createElement("div");
-  const remove=document.createElement("button");
-
-  img.src=URL.createObjectURL(file);
-  name.className="small";
-  name.textContent="Page "+(index+1);
-  remove.textContent="Remove";
-  remove.className="red";
-  remove.onclick=()=>{
-   selectedFiles.splice(index,1);
-   showPreview();
-  };
-
-  box.append(img,name,remove);
-  $("preview").appendChild(box);
- });
-}
-
-function clearImages(){
- selectedFiles=[];
- $("preview").innerHTML="";
- status("फोटो काढून टाकले.");
-}
-
-function loadImage(file){
- return new Promise((resolve,reject)=>{
-  const img=new Image();
-  const url=URL.createObjectURL(file);
-  img.onload=()=>{
-   URL.revokeObjectURL(url);
-   resolve(img);
-  };
-  img.onerror=()=>{
-   URL.revokeObjectURL(url);
-   reject(new Error("फोटो उघडता आला नाही."));
-  };
-  img.src=url;
- });
-}
-
-async function prepareImage(file){
- const img=await loadImage(file);
- const maxSide=Number($("resolution").value);
-
- let w=img.naturalWidth;
- let h=img.naturalHeight;
- const scale=Math.min(1,maxSide/Math.max(w,h));
- w=Math.round(w*scale);
- h=Math.round(h*scale);
-
- const angle=Number($("rotation").value);
- const swap=angle===90 || angle===270;
-
- const canvas=document.createElement("canvas");
- canvas.width=swap?h:w;
- canvas.height=swap?w:h;
-
- const ctx=canvas.getContext("2d");
- ctx.translate(canvas.width/2,canvas.height/2);
- ctx.rotate(angle*Math.PI/180);
- ctx.drawImage(img,-w/2,-h/2,w,h);
-
- const mode=$("enhance").value;
-
- if(mode!=="none"){
-  const data=ctx.getImageData(0,0,canvas.width,canvas.height);
-  const d=data.data;
-  const contrast=mode==="strong"?1.45:1.18;
-  const brightness=mode==="strong"?8:4;
-
-  for(let i=0;i<d.length;i+=4){
-   let gray=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
-   gray=(gray-128)*contrast+128+brightness;
-   gray=Math.max(0,Math.min(255,gray));
-   d[i]=d[i+1]=d[i+2]=gray;
-  }
-  ctx.putImageData(data,0,0);
- }
-
- return new Promise(resolve=>{
-  canvas.toBlob(blob=>resolve(blob),"image/jpeg",0.92);
- });
-}
-
-async function startOCR(){
- if(!selectedFiles.length){
-  status("कृपया आधी फोटो निवडा.");
-  return;
- }
-
- if(!window.Tesseract){
-  status("Tesseract लोड झाले नाही. इंटरनेट तपासा आणि पेज पुन्हा उघडा.");
-  return;
- }
-
- stopRequested=false;
- $("ocrButton").disabled=true;
- $("ocrText").value="";
-
- const lang=$("ocrLang").value;
- let output=[];
-
- try{
-  if(worker){
-   try{await worker.terminate()}catch(e){}
-   worker=null;
-  }
-
-  status("OCR भाषा डेटा लोड होत आहे: "+lang);
-
-  worker=await Tesseract.createWorker(lang,1,{
-   logger:m=>{
-    if(m.status){
-     const progress=m.progress?
-      " "+Math.round(m.progress*100)+"%":"";
-     status(m.status+progress);
-    }
-   }
-  });
-
-  for(let i=0;i<selectedFiles.length;i++){
-   if(stopRequested)break;
-
-   status("पान "+(i+1)+" / "+selectedFiles.length+" चे OCR सुरू आहे...");
-
-   const blob=await prepareImage(selectedFiles[i]);
-   const result=await worker.recognize(blob);
-   const text=result.data.text||"";
-
-   output.push("पान "+(i+1)+"\n"+text);
-   $("ocrText").value=output.join("\n\n");
-  }
-
-  status(stopRequested?"OCR थांबवले.":"OCR पूर्ण झाले. कृपया मजकूर तपासा.");
- }catch(error){
-  status("त्रुटी: "+error.message);
- }finally{
-  if(worker){
-   try{await worker.terminate()}catch(e){}
-   worker=null;
-  }
-  $("ocrButton").disabled=false;
- }
-}
-
-function stopOCR(){
- stopRequested=true;
- status("OCR थांबवण्याची विनंती केली.");
-}
+/* -------------------------------
+   COMMON FUNCTIONS
+-------------------------------- */
 
 function copyText(id){
- const text=$(id).value;
- if(!text.trim()){
-  alert("मजकूर उपलब्ध नाही.");
-  return;
- }
+  const text=document.getElementById(id).value;
+  if(!text.trim()){
+    alert("मजकूर उपलब्ध नाही.");
+    return;
+  }
 
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text)
-   .then(()=>alert("मजकूर Copy झाला."))
-   .catch(()=>fallbackCopy(text));
- }else fallbackCopy(text);
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text)
+      .then(()=>alert("मजकूर Copy झाला."))
+      .catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
 }
 
 function fallbackCopy(text){
- const area=document.createElement("textarea");
- area.value=text;
- document.body.appendChild(area);
- area.select();
- document.execCommand("copy");
- area.remove();
- alert("मजकूर Copy झाला.");
+  const area=document.createElement("textarea");
+  area.value=text;
+  document.body.appendChild(area);
+  area.select();
+  try{
+    document.execCommand("copy");
+    alert("मजकूर Copy झाला.");
+  }catch(e){
+    alert("Copy करता आले नाही.");
+  }
+  area.remove();
 }
 
-function downloadTXT(){
- const text=$("ocrText").value;
- if(!text.trim()){
-  alert("OCR मजकूर उपलब्ध नाही.");
-  return;
- }
+function downloadText(id,filename){
+  const text=document.getElementById(id).value;
+  if(!text.trim()){
+    alert("मजकूर उपलब्ध नाही.");
+    return;
+  }
 
- const blob=new Blob([text],{type:"text/plain;charset=utf-8"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="OCR-Text.txt";
- a.click();
- URL.revokeObjectURL(url);
+  const blob=new Blob(["\uFEFF"+text],{
+    type:"text/plain;charset=utf-8"
+  });
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
-function clearOCR(){
- $("ocrText").value="";
-}
-
-function clearVoice(){
- $("voiceText").value="";
- voiceFinal="";
+function clearSource(){
+  document.getElementById("sourceText").value="";
 }
 
 function clearTranslation(){
- $("translateInput").value="";
- $("translatedText").value="";
- $("translateStatus").textContent="मजकूर काढून टाकला.";
+  document.getElementById("translatedText").value="";
 }
 
-function useOCR(){
- $("translateInput").value=$("ocrText").value;
- $("sourceLang").value=$("ocrLang").value==="hin"?"hi":
-  $("ocrLang").value==="eng"?"en":"mr";
+function loadOCRText(){
+  document.getElementById("sourceText").value=
+    document.getElementById("ocrText").value;
 }
 
-function useVoice(){
- $("translateInput").value=$("voiceText").value;
- $("sourceLang").value=$("voiceLang").value==="hi-IN"?"hi":
-  $("voiceLang").value==="en-IN"?"en":"mr";
+function loadVoiceText(){
+  document.getElementById("sourceText").value=
+    document.getElementById("voiceText").value;
 }
 
-// Voice recognition
+
+/* -------------------------------
+   VOICE TYPING
+-------------------------------- */
+
+let recognition=null;
+let voiceRunning=false;
+
 function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const SpeechRecognition=
+    window.SpeechRecognition || window.webkitSpeechRecognition;
 
- if(!SR){
-  alert("या ब्राउझरमध्ये Voice Typing उपलब्ध नाही. Chrome वापरा.");
-  return;
- }
-
- if(recognition){
-  try{recognition.stop()}catch(e){}
- }
-
- recognition=new SR();
- recognition.lang=$("voiceLang").value;
- recognition.continuous=true;
- recognition.interimResults=true;
-
- recognition.onresult=e=>{
-  let finalText="";
-  let interim="";
-
-  for(let i=e.resultIndex;i<e.results.length;i++){
-   if(e.results[i].isFinal){
-    finalText+=e.results[i][0].transcript+" ";
-   }else{
-    interim+=e.results[i][0].transcript;
-   }
+  if(!SpeechRecognition){
+    alert("या Browser मध्ये Voice Typing उपलब्ध नाही. Chrome वापरून पहा.");
+    return;
   }
 
-  if(finalText){
-   voiceFinal+=finalText;
-   $("voiceText").value=voiceFinal;
+  if(voiceRunning) return;
+
+  recognition=new SpeechRecognition();
+  recognition.lang=document.getElementById("voiceLanguage").value;
+  recognition.continuous=true;
+  recognition.interimResults=true;
+
+  recognition.onstart=()=>{
+    voiceRunning=true;
+    document.getElementById("voiceStatus").textContent="ऐकत आहे... बोला.";
+  };
+
+  recognition.onresult=(event)=>{
+    let finalText="";
+    let interimText="";
+
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const transcript=event.results[i][0].transcript;
+
+      if(event.results[i].isFinal){
+        finalText+=transcript+" ";
+      }else{
+        interimText+=transcript;
+      }
+    }
+
+    if(finalText){
+      document.getElementById("voiceText").value+=finalText;
+    }
+
+    document.getElementById("voiceStatus").textContent=
+      interimText ? "ऐकत आहे: "+interimText : "Voice Typing सुरू आहे.";
+  };
+
+  recognition.onerror=(event)=>{
+    document.getElementById("voiceStatus").textContent=
+      "Voice Error: "+event.error;
+  };
+
+  recognition.onend=()=>{
+    voiceRunning=false;
+    document.getElementById("voiceStatus").textContent+="\nVoice Typing थांबले.";
+  };
+
+  try{
+    recognition.start();
+  }catch(e){
+    document.getElementById("voiceStatus").textContent=
+      "Voice सुरू करता आले नाही. पुन्हा प्रयत्न करा.";
   }
- };
-
- recognition.onerror=e=>{
-  alert("Voice Recognition Error: "+e.error);
- };
-
- recognition.onend=()=>{
-  if(recognition){
-   recognition=null;
-  }
- };
-
- try{
-  recognition.start();
- }catch(e){
-  alert("Voice सुरू करता आले नाही. पुन्हा प्रयत्न करा.");
- }
 }
 
 function stopVoice(){
- if(recognition){
-  recognition.stop();
-  recognition=null;
- }
+  if(recognition){
+    recognition.stop();
+  }
+  voiceRunning=false;
 }
 
-function speak(text,lang){
- if(!text.trim()){
-  alert("मजकूर उपलब्ध नाही.");
-  return;
- }
- if(!("speechSynthesis" in window)){
-  alert("Text to Speech उपलब्ध नाही.");
-  return;
- }
-
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang=lang;
- speechSynthesis.speak(utterance);
+function clearVoice(){
+  document.getElementById("voiceText").value="";
 }
 
-function speakVoice(){
- speak($("voiceText").value,$("voiceLang").value);
+
+/* -------------------------------
+   IMAGE PREVIEW
+-------------------------------- */
+
+let selectedImages=[];
+
+document.getElementById("imageInput").addEventListener("change",function(){
+  selectedImages=Array.from(this.files || []);
+  showImages();
+});
+
+function showImages(){
+  const preview=document.getElementById("imagePreview");
+  preview.innerHTML="";
+
+  selectedImages.forEach((file,index)=>{
+    const box=document.createElement("div");
+    box.className="image-box";
+
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(file);
+
+    const name=document.createElement("div");
+    name.className="small";
+    name.textContent=file.name;
+
+    const remove=document.createElement("button");
+    remove.className="red";
+    remove.textContent="Remove";
+    remove.onclick=()=>{
+      selectedImages.splice(index,1);
+      updateImageInput();
+      showImages();
+    };
+
+    box.appendChild(img);
+    box.appendChild(name);
+    box.appendChild(remove);
+    preview.appendChild(box);
+  });
 }
 
-function speakTranslation(){
- const lang=$("targetLang").value;
- const locale=lang==="mr"?"mr-IN":lang==="hi"?"hi-IN":"en-IN";
- speak($("translatedText").value,locale);
+function updateImageInput(){
+  const input=document.getElementById("imageInput");
+  const dt=new DataTransfer();
+
+  selectedImages.forEach(file=>dt.items.add(file));
+  input.files=dt.files;
 }
 
-// Translation
-async function translateText(){
- const text=$("translateInput").value.trim();
- const source=$("sourceLang").value;
- const target=$("targetLang").value;
+function clearImages(){
+  selectedImages=[];
+  document.getElementById("imageInput").value="";
+  document.getElementById("imagePreview").innerHTML="";
+  document.getElementById("progressBar").style.width="0%";
+  document.getElementById("ocrStatus").textContent="फोटो काढले.";
+}
 
- if(!text){
-  $("translateStatus").textContent="कृपया भाषांतरासाठी मजकूर टाका.";
-  return;
- }
 
- if(source===target){
-  $("translatedText").value=text;
-  $("translateStatus").textContent="दोन्ही भाषा सारख्या आहेत.";
-  return;
- }
+/* -------------------------------
+   IMAGE ENHANCEMENT
+-------------------------------- */
 
- $("translateStatus").textContent="भाषांतर सुरू आहे...";
- $("translatedText").value="";
+async function prepareImage(file){
+  const image=new Image();
 
- try{
+  const objectUrl=URL.createObjectURL(file);
+
+  await new Promise((resolve,reject)=>{
+    image.onload=resolve;
+    image.onerror=reject;
+    image.src=objectUrl;
+  });
+
+  const canvas=document.createElement("canvas");
+  const maxWidth=2200;
+  const scale=Math.min(1,maxWidth/image.width);
+
+  canvas.width=Math.round(image.width*scale);
+  canvas.height=Math.round(image.height*scale);
+
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const pixels=data.data;
+
+  for(let i=0;i<pixels.length;i+=4){
+    let gray=
+      0.299*pixels[i]+
+      0.587*pixels[i+1]+
+      0.114*pixels[i+2];
+
+    let contrast=1.25;
+    gray=(gray-128)*contrast+128;
+    gray=Math.max(0,Math.min(255,gray));
+
+    pixels[i]=gray;
+    pixels[i+1]=gray;
+    pixels[i+2]=gray;
+  }
+
+  ctx.putImageData(data,0,0);
+  URL.revokeObjectURL(objectUrl);
+
+  return canvas;
+}
+
+
+/* -------------------------------
+   OCR PROCESSING
+-------------------------------- */
+
+let ocrBusy=false;
+
+async function startOCR(){
+  if(ocrBusy) return;
+
+  if(selectedImages.length===0){
+    alert("कृपया फोटो निवडा.");
+    return;
+  }
+
+  if(!window.Tesseract){
+    alert("OCR Library लोड झाली नाही. इंटरनेट तपासा.");
+    return;
+  }
+
+  ocrBusy=true;
+
+  const button=document.getElementById("ocrButton");
+  const status=document.getElementById("ocrStatus");
+  const progress=document.getElementById("progressBar");
+
+  button.disabled=true;
+  status.textContent="OCR सुरू होत आहे...";
+  progress.style.width="0%";
+
+  let worker=null;
+  let completeText="";
+
+  try{
+    const language=document.getElementById("ocrLanguage").value;
+
+    worker=await Tesseract.createWorker(language,1,{
+      logger:m=>{
+        if(m.status==="recognizing text"){
+          const percent=Math.round((m.progress||0)*100);
+          status.textContent="OCR सुरू आहे: "+percent+"%";
+        }
+      }
+    });
+
+    for(let i=0;i<selectedImages.length;i++){
+      status.textContent=
+        "फोटो "+(i+1)+" / "+selectedImages.length+" प्रक्रिया सुरू...";
+
+      const canvas=await prepareImage(selectedImages[i]);
+
+      const result=await worker.recognize(canvas);
+      const text=(result.data.text || "").trim();
+
+      if(text){
+        if(completeText) completeText+="\n\n";
+        completeText+=text;
+      }
+
+      progress.style.width=
+        Math.round(((i+1)/selectedImages.length)*100)+"%";
+
+      document.getElementById("ocrText").value=completeText;
+    }
+
+    status.textContent="OCR पूर्ण झाले. मजकूर तपासून आवश्यक बदल करा.";
+
+  }catch(error){
+    console.error(error);
+    status.textContent="OCR Error: "+error.message;
+    alert("OCR करताना समस्या आली. इंटरनेट किंवा फोटो तपासा.");
+  }finally{
+    if(worker){
+      try{await worker.terminate();}catch(e){}
+    }
+
+    ocrBusy=false;
+    button.disabled=false;
+  }
+}
+
+
+/* -------------------------------
+   TRANSLATION
+-------------------------------- */
+
+/*
+  महत्त्वाचे:
+  - मूळ मजकूरातील रिकाम्या ओळी जतन होतात.
+  - प्रत्येक परिच्छेद स्वतंत्रपणे भाषांतरित होतो.
+  - मोठे परिच्छेद लहान भागांत विभागले जातात.
+  - भाषांतरित भाग जोडताना योग्य जागा ठेवली जाते.
+*/
+
+function splitLongParagraph(paragraph,maxLength=350){
+  const sentences=paragraph.match(/[^.!?।\n]+[.!?।]?/g);
+
+  if(!sentences) return [paragraph];
+
   const chunks=[];
-  for(let i=0;i<text.length;i+=400){
-   chunks.push(text.slice(i,i+400));
+  let current="";
+
+  for(const sentence of sentences){
+    const part=sentence.trim();
+    if(!part) continue;
+
+    if((current+" "+part).trim().length>maxLength && current){
+      chunks.push(current.trim());
+      current=part;
+    }else{
+      current=(current+" "+part).trim();
+    }
   }
 
-  let results=[];
+  if(current) chunks.push(current.trim());
 
-  for(let i=0;i<chunks.length;i++){
-   $("translateStatus").textContent=
-    "भाषांतर सुरू आहे... "+(i+1)+"/"+chunks.length;
-
-   const url=
-    "https://translate.googleapis.com/translate_a/single?client=gtx&sl="+
-    source+"&tl="+target+"&dt=t&q="+encodeURIComponent(chunks[i]);
-
-   const response=await fetch(url);
-   if(!response.ok)throw new Error("Translation service error");
-
-   const data=await response.json();
-   const translated=(data[0]||[]).map(x=>x[0]||"").join("");
-
-   if(!translated)throw new Error("भाषांतर मिळाले नाही.");
-
-   results.push(translated);
-  }
-
-  $("translatedText").value=results.join("");
-  $("translateStatus").textContent="भाषांतर पूर्ण झाले.";
- }catch(error){
-  $("translateStatus").textContent=
-   "भाषांतर करता आले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.";
- }
+  return chunks.length ? chunks : [paragraph];
 }
 
-// PDF: ONLY translated text is included.
+async function translateChunk(text,source,target){
+  const params=new URLSearchParams({
+    client:"gtx",
+    sl:source,
+    tl:target,
+    dt:"t",
+    q:text
+  });
+
+  const url=
+    "https://translate.googleapis.com/translate_a/single?"+params.toString();
+
+  const response=await fetch(url);
+
+  if(!response.ok){
+    throw new Error("Translation service error");
+  }
+
+  const data=await response.json();
+
+  if(!data || !data[0]){
+    throw new Error("भाषांतराचा प्रतिसाद मिळाला नाही.");
+  }
+
+  return data[0]
+    .map(item=>item[0] || "")
+    .join("");
+}
+
+async function translateParagraph(paragraph,source,target){
+  const chunks=splitLongParagraph(paragraph);
+  const translated=[];
+
+  for(const chunk of chunks){
+    const result=await translateChunk(chunk,source,target);
+    translated.push(result.trim());
+  }
+
+  return translated.join(" ");
+}
+
+async function translateText(){
+  const sourceText=document.getElementById("sourceText").value;
+
+  if(!sourceText.trim()){
+    alert("भाषांतरासाठी मजकूर टाका.");
+    return;
+  }
+
+  const source=document.getElementById("sourceLanguage").value;
+  const target=document.getElementById("targetLanguage").value;
+
+  if(source===target && source!=="auto"){
+    alert("Source आणि Target भाषा वेगवेगळ्या निवडा.");
+    return;
+  }
+
+  const button=document.getElementById("translateButton");
+  const output=document.getElementById("translatedText");
+  const status=document.getElementById("translateStatus");
+
+  button.disabled=true;
+  output.value="";
+  status.textContent="भाषांतर सुरू आहे...";
+
+  try{
+    /*
+      मजकूर रिकाम्या ओळींच्या आधारे विभागला जातो.
+      त्यामुळे परिच्छेदांमधील अंतर जतन होते.
+    */
+    const blocks=sourceText.split(/(\n[ \t]*\n+)/);
+
+    let finalResult="";
+
+    for(let i=0;i<blocks.length;i++){
+      const block=blocks[i];
+
+      // परिच्छेदांमधील रिकाम्या ओळी जसाच्या तशा ठेवा.
+      if(/^\n[ \t]*\n+$/.test(block)){
+        finalResult+=block;
+        output.value=finalResult;
+        continue;
+      }
+
+      if(!block.trim()){
+        finalResult+=block;
+        output.value=finalResult;
+        continue;
+      }
+
+      /*
+        परिच्छेदातील एकेरी newline जतन करण्यासाठी
+        प्रत्येक ओळ स्वतंत्रपणे भाषांतरित केली जाते.
+      */
+      const lines=block.split("\n");
+      const translatedLines=[];
+
+      for(const line of lines){
+        if(!line.trim()){
+          translatedLines.push(line);
+          continue;
+        }
+
+        const translated=await translateParagraph(
+          line.trim(),source,target
+        );
+
+        translatedLines.push(translated);
+      }
+
+      finalResult+=translatedLines.join("\n");
+      output.value=finalResult;
+    }
+
+    status.textContent="भाषांतर पूर्ण झाले.";
+
+  }catch(error){
+    console.error(error);
+    status.textContent=
+      "भाषांतर करताना समस्या आली: "+error.message+
+      "\nइंटरनेट तपासून पुन्हा प्रयत्न करा.";
+  }finally{
+    button.disabled=false;
+  }
+}
+
+
+/* -------------------------------
+   TRANSLATED TEXT PDF
+-------------------------------- */
+
 function downloadTranslationPDF(){
- const translated=$("translatedText").value.trim();
+  const translatedText=
+    document.getElementById("translatedText").value;
 
- if(!translated){
-  alert("भाषांतर झालेला मजकूर उपलब्ध नाही.");
-  return;
- }
+  const title=
+    document.getElementById("pdfTitle").value.trim()
+    || "Translated Document";
 
- const title=$("pdfTitle").value.trim()||"Translated Document";
+  if(!translatedText.trim()){
+    alert("PDF तयार करण्यासाठी भाषांतरित मजकूर उपलब्ध नाही.");
+    return;
+  }
 
- const safeTitle=escapeHTML(title);
- const safeText=escapeHTML(translated);
+  /*
+    PDF मध्ये केवळ translatedText वापरला आहे.
+    sourceText किंवा OCR text समाविष्ट केलेला नाही.
+  */
 
- const win=window.open("","_blank");
+  const printWindow=window.open("","_blank");
 
- if(!win){
-  alert("PDF तयार करण्यासाठी Browser Pop-up परवानगी द्या.");
-  return;
- }
+  if(!printWindow){
+    alert("Popup Block झाला आहे. Browser मध्ये Popups Allow करा.");
+    return;
+  }
 
- win.document.open();
- win.document.write(`
- <!DOCTYPE html>
- <html>
- <head>
- <meta charset="UTF-8">
- <title>${safeTitle}</title>
- <style>
- @page{size:A4;margin:22mm}
- body{
+  const safeTitle=escapeHTML(title);
+  const safeText=escapeHTML(translatedText);
+
+  printWindow.document.open();
+
+  printWindow.document.write(`
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>${safeTitle}</title>
+
+<style>
+@page{
+  size:A4;
+  margin:22mm 20mm;
+}
+
+body{
   font-family:Arial,"Noto Sans Devanagari",sans-serif;
-  color:#111;padding:0;line-height:1.8
- }
- h2{text-align:center;font-size:20px;margin-bottom:25px}
- .content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
- </style>
- </head>
- <body>
- <h2>${safeTitle}</h2>
- <div class="content">${safeText}</div>
- <script>
- window.onload=function(){
-  setTimeout(function(){window.print()},500);
- };
- <\/script>
- </body>
- </html>
- `);
- win.document.close();
+  color:#111;
+  padding:0;
+  line-height:1.9;
+  font-size:14px;
+}
+
+h2{
+  text-align:center;
+  font-size:20px;
+  margin:0 0 30px;
+  font-weight:bold;
+}
+
+.content{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-wrap:break-word;
+  line-height:1.9;
+  font-size:14px;
+  text-align:justify;
+}
+
+@media print{
+  body{padding:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>${safeTitle}</h2>
+
+<div class="content">${safeText}</div>
+
+<script>
+window.onload=function(){
+  setTimeout(function(){
+    window.print();
+  },500);
+};
+<\/script>
+
+</body>
+</html>
+`);
+
+  printWindow.document.close();
 }
 
 function escapeHTML(text){
- return text.replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
+  return String(text)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
 }
+
 </script>
 
 </body>
